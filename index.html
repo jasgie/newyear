@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="New Year Countdown Player - TV Edition">
+    <title>New Year Countdown</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Admin Panel Toggle Button -->
+    <button id="admin-toggle" class="admin-toggle" title="Open Settings (Press S)">⚙️</button>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-panel-content">
+            <div class="admin-header">
+                <h2>⚙️ Settings</h2>
+                <button id="admin-close" class="admin-close" title="Close">&times;</button>
+            </div>
+
+            <div class="admin-body">
+                <!-- Target Date/Time -->
+                <div class="admin-section">
+                    <h3>🎯 Target Date & Time</h3>
+                    <div class="admin-field">
+                        <label for="target-date">Date</label>
+                        <input type="date" id="target-date" class="admin-input">
+                    </div>
+                    <div class="admin-field">
+                        <label for="target-time">Time</label>
+                        <input type="time" id="target-time" class="admin-input" value="00:00">
+                    </div>
+                </div>
+
+                <!-- Video Settings -->
+                <div class="admin-section">
+                    <h3>🎬 Video Settings</h3>
+                    <div class="admin-field">
+                        <label for="enable-video">Enable Video</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enable-video" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="admin-field">
+                        <label for="video-trigger">Start video at (seconds before midnight)</label>
+                        <input type="number" id="video-trigger" class="admin-input" value="30" min="5" max="300">
+                    </div>
+                    <div class="admin-field">
+                        <label for="admin-video-input">Select Video File</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="admin-video-input" accept="video/mp4">
+                            <span id="admin-video-status" class="admin-video-status">No video selected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Settings -->
+                <div class="admin-section">
+                    <h3>🎵 Audio Settings</h3>
+                    <div class="admin-field">
+                        <label for="enable-audio">Enable Audio</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enable-audio" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="admin-field">
+                        <label for="audio-trigger">Start audio at (seconds before midnight)</label>
+                        <input type="number" id="audio-trigger" class="admin-input" value="30" min="5" max="300">
+                    </div>
+                    <div class="admin-field">
+                        <label for="admin-audio-input">Select Audio File (MP3)</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="admin-audio-input" accept="audio/mp3,audio/mpeg,audio/wav,audio/ogg">
+                            <span id="admin-audio-status" class="admin-audio-status">No audio selected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Display Settings -->
+                <div class="admin-section">
+                    <h3>🖥️ Display Settings</h3>
+                    <div class="admin-field">
+                        <label for="celebration-message">Celebration Message</label>
+                        <input type="text" id="celebration-message" class="admin-input" value="HAPPY NEW YEAR!" maxlength="50">
+                    </div>
+                    <div class="admin-field">
+                        <label for="celebration-year">Year Text</label>
+                        <input type="text" id="celebration-year" class="admin-input" value="2026" maxlength="10">
+                    </div>
+                    <div class="admin-field">
+                        <label for="cursor-timeout">Hide cursor after (seconds)</label>
+                        <input type="number" id="cursor-timeout" class="admin-input" value="3" min="1" max="30">
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="admin-actions">
+                    <button id="admin-save" class="admin-btn admin-btn-primary">💾 Save & Apply</button>
+                    <button id="admin-reset" class="admin-btn admin-btn-secondary">🔄 Reset to Defaults</button>
+                    <button id="admin-fullscreen" class="admin-btn admin-btn-secondary">📺 Toggle Fullscreen</button>
+                </div>
+
+                <!-- Status -->
+                <div id="admin-status" class="admin-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound Enable Overlay - Required for browser autoplay policies -->
+    <div id="sound-overlay" class="overlay">
+        <div class="overlay-content">
+            <p>🔊 Click anywhere to enable sound</p>
+        </div>
+    </div>
+
+    <!-- Video Selection UI (now hidden, controlled via admin panel) -->
+    <div id="video-controls" class="video-controls hidden">
+        <label for="video-input" class="video-select-btn">
+            🎬 Select Countdown Video (MP4)
+        </label>
+        <input type="file" id="video-input" accept="video/mp4" hidden>
+        <span id="video-status" class="video-status"></span>
+    </div>
+
+    <!-- Main Countdown Display -->
+    <main id="countdown-container" class="countdown-container">
+        <div id="countdown" class="countdown">
+            <div class="time-unit">
+                <span id="days" class="time-value">00</span>
+                <span class="time-label">Days</span>
+            </div>
+            <div class="time-separator">:</div>
+            <div class="time-unit">
+                <span id="hours" class="time-value">00</span>
+                <span class="time-label">Hours</span>
+            </div>
+            <div class="time-separator">:</div>
+            <div class="time-unit">
+                <span id="minutes" class="time-value">00</span>
+                <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-separator">:</div>
+            <div class="time-unit">
+                <span id="seconds" class="time-value">00</span>
+                <span class="time-label">Seconds</span>
+            </div>
+        </div>
+        <p id="target-info" class="target-info"></p>
+    </main>
+
+    <!-- Video Player (hidden until triggered) -->
+    <video id="countdown-video" class="countdown-video" playsinline preload="auto"></video>
+
+    <!-- Audio Player (hidden, plays countdown/celebration music) -->
+    <audio id="countdown-audio" preload="auto"></audio>
+
+    <!-- Final Countdown Overlay (shown when audio/video triggers) -->
+    <div id="final-countdown" class="final-countdown hidden">
+        <div class="final-countdown-content">
+            <span id="final-countdown-number" class="final-countdown-number">30</span>
+        </div>
+    </div>
+
+    <!-- Celebration Message (hidden until T-0) -->
+    <div id="celebration" class="celebration hidden">
+        <!-- Fireworks Canvas -->
+        <canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
+        <div class="celebration-text">
+            <h1>HAPPY NEW YEAR!</h1>
+            <p id="new-year-text" class="new-year-year">2026</p>
+        </div>
+        <p class="exit-hint">Press R or Escape to exit</p>
+    </div>
+
+    <!-- Wake Lock Status Indicator -->
+    <div id="wake-lock-status" class="wake-lock-status"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

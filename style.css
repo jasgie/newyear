@@ -1,0 +1,874 @@
+/* ==========================================================================
+   New Year Countdown Player - TV Edition
+   TV-optimized styles for 1080p and 4K displays
+   ========================================================================== */
+
+/* CSS Custom Properties for easy theming */
+:root {
+    /* 2026 Official Color Trends
+       Pantone: Cloud Dancer (11-4201) - #f4f1ed
+       WGSN: Transformative Teal - #2a9d8f
+       Diamond Paints: Pea Pod - #8fbc8f
+       Glidden: Warm Mahogany - #6a3028
+    */
+    
+    /* Background gradient - Deep teal to mahogany with dark base */
+    --bg-gradient: linear-gradient(
+        135deg,
+        #0d1f1c 0%,
+        #153d38 15%,
+        #1a4f47 30%,
+        #2a9d8f 50%,
+        #1a4f47 70%,
+        #3d1f1a 85%,
+        #1a0f0d 100%
+    );
+    --bg-color: #0d1f1c;
+    
+    /* Text colors using Cloud Dancer as primary */
+    --text-primary: #f4f1ed; /* Cloud Dancer - Pantone 2026 */
+    --text-secondary: #2a9d8f; /* Transformative Teal - WGSN */
+    --text-muted: #a8b5b3;
+    
+    /* UI elements */
+    --overlay-bg: rgba(13, 31, 28, 0.95);
+    --button-bg: rgba(42, 157, 143, 0.2);
+    --button-hover: rgba(42, 157, 143, 0.4);
+    --button-border: #2a9d8f;
+    
+    /* 2026 Accent colors */
+    --cloud-dancer: #f4f1ed;      /* Pantone - serene off-white */
+    --transformative-teal: #2a9d8f; /* WGSN - blue-green */
+    --pea-pod: #8fbc8f;            /* Diamond Paints - calming green */
+    --warm-mahogany: #6a3028;      /* Glidden - rich brown-red */
+    --teal-dark: #1a4f47;          /* Darker teal for depth */
+    --teal-glow: #3dbaa8;          /* Lighter teal for glow effects */
+
+    /* Typography - Responsive sizing for TV */
+    --font-countdown: clamp(4rem, 12vw, 16rem);
+    --font-label: clamp(1rem, 2vw, 2.5rem);
+    --font-separator: clamp(3rem, 10vw, 14rem);
+    --font-celebration: clamp(4rem, 15vw, 20rem);
+    --font-button: clamp(1rem, 2vw, 2rem);
+
+    /* Spacing */
+    --gap-countdown: clamp(1rem, 3vw, 4rem);
+
+    /* Transitions */
+    --transition-speed: 0.3s;
+}
+
+/* Reset and Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    transition: cursor var(--transition-speed);
+    position: relative;
+}
+
+/* Animated gradient background */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Subtle starfield overlay effect with 2026 colors */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, rgba(244, 241, 237, 0.4), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(42, 157, 143, 0.3), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(244, 241, 237, 0.5), transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(143, 188, 143, 0.3), transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(42, 157, 143, 0.4), transparent),
+        radial-gradient(2px 2px at 180px 50px, rgba(244, 241, 237, 0.3), transparent),
+        radial-gradient(1px 1px at 60px 150px, rgba(61, 186, 168, 0.3), transparent);
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   Cursor Auto-Hide for TV Mode
+   ========================================================================== */
+body.cursor-hidden {
+    cursor: none;
+}
+
+/* ==========================================================================
+   Sound Enable Overlay
+   ========================================================================== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;
+    transition: opacity var(--transition-speed);
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-content {
+    text-align: center;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.overlay-content p {
+    font-size: clamp(2rem, 5vw, 5rem);
+    font-weight: bold;
+    color: var(--text-primary);
+    text-shadow: 0 0 30px rgba(42, 157, 143, 0.6);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+/* ==========================================================================
+   Video Controls / File Picker
+   ========================================================================== */
+.video-controls {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 100;
+    transition: opacity var(--transition-speed);
+}
+
+.video-controls.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-select-btn {
+    background-color: var(--button-bg);
+    color: var(--text-primary);
+    border: 2px solid var(--button-border);
+    padding: clamp(0.75rem, 1.5vw, 1.5rem) clamp(1.5rem, 3vw, 3rem);
+    font-size: var(--font-button);
+    font-weight: bold;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    text-align: center;
+}
+
+.video-select-btn:hover,
+.video-select-btn:focus {
+    background-color: var(--button-hover);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(42, 157, 143, 0.5);
+}
+
+.video-status {
+    font-size: clamp(0.875rem, 1.5vw, 1.5rem);
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Countdown Display
+   ========================================================================== */
+.countdown-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 10;
+    transition: opacity var(--transition-speed);
+}
+
+.countdown-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-countdown);
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: clamp(5rem, 15vw, 20rem);
+}
+
+.time-value {
+    font-size: var(--font-countdown);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--text-primary);
+    text-shadow: 
+        0 0 40px rgba(42, 157, 143, 0.5),
+        0 0 80px rgba(42, 157, 143, 0.3);
+}
+
+.time-label {
+    font-size: var(--font-label);
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+}
+
+.time-separator {
+    font-size: var(--font-separator);
+    font-weight: bold;
+    color: var(--text-secondary);
+    line-height: 1;
+    margin-bottom: 2rem;
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.target-info {
+    margin-top: clamp(1rem, 3vh, 3rem);
+    font-size: clamp(1rem, 2vw, 2rem);
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Video Player
+   ========================================================================== */
+.countdown-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.countdown-video.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   Final Countdown Overlay (Big seconds display)
+   ========================================================================== */
+.final-countdown {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.final-countdown.hidden {
+    opacity: 0;
+}
+
+.final-countdown-content {
+    text-align: center;
+}
+
+.final-countdown-number {
+    font-size: clamp(20rem, 50vw, 60rem);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--text-primary);
+    text-shadow: 
+        0 0 60px rgba(42, 157, 143, 0.9),
+        0 0 120px rgba(42, 157, 143, 0.6),
+        0 0 200px rgba(61, 186, 168, 0.4);
+    animation: finalCountdownPulse 1s ease-in-out infinite;
+}
+
+@keyframes finalCountdownPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+/* ==========================================================================
+   Celebration Screen
+   ========================================================================== */
+.celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #1a4f47 0%, #0d1f1c 50%, #1a0f0d 100%);
+    z-index: 50;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.celebration.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.celebration-text {
+    text-align: center;
+    animation: celebrationPulse 1.5s ease-in-out infinite;
+    position: relative;
+    z-index: 5;
+}
+
+.celebration-text h1 {
+    font-size: var(--font-celebration);
+    font-weight: bold;
+    color: var(--text-primary);
+    text-shadow: 
+        0 0 20px rgba(42, 157, 143, 0.9),
+        0 0 40px rgba(42, 157, 143, 0.7),
+        0 0 60px rgba(61, 186, 168, 0.5),
+        0 0 100px rgba(143, 188, 143, 0.3);
+    line-height: 1.2;
+    margin: 0.5rem 0;
+}
+
+.celebration-text .new-year-year {
+    font-size: clamp(3rem, 8vw, 10rem);
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-top: 1rem;
+}
+
+/* Fireworks Canvas */
+.fireworks-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Exit Hint */
+.exit-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(0.875rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    opacity: 0.6;
+    z-index: 10;
+}
+
+@keyframes celebrationPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+/* ==========================================================================
+   Wake Lock Status Indicator
+   ========================================================================== */
+.wake-lock-status {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: clamp(0.75rem, 1vw, 1rem);
+    color: var(--text-muted);
+    opacity: 0.5;
+    z-index: 100;
+    transition: opacity var(--transition-speed);
+}
+
+.wake-lock-status.active {
+    color: #00ff00;
+}
+
+.wake-lock-status:empty {
+    display: none;
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Media Queries for Different TV Sizes
+   ========================================================================== */
+
+/* 4K TV optimizations */
+@media (min-width: 3000px) {
+    :root {
+        --font-countdown: 18rem;
+        --font-label: 3rem;
+        --font-separator: 16rem;
+        --font-celebration: 22rem;
+    }
+}
+
+/* 1080p TV optimizations */
+@media (max-width: 1920px) and (min-width: 1280px) {
+    :root {
+        --font-countdown: 10rem;
+        --font-label: 1.75rem;
+        --font-separator: 8rem;
+        --font-celebration: 12rem;
+    }
+}
+
+/* Smaller screens / fallback */
+@media (max-width: 768px) {
+    .countdown {
+        gap: 0.5rem;
+    }
+
+    .time-separator {
+        display: none;
+    }
+
+    .video-controls {
+        top: 1rem;
+    }
+
+    .admin-panel-content {
+        width: 95%;
+        max-height: 90vh;
+    }
+}
+
+/* Landscape mode optimization */
+@media (orientation: landscape) and (max-height: 600px) {
+    .countdown-container {
+        transform: scale(0.8);
+    }
+}
+
+/* ==========================================================================
+   Admin Panel
+   ========================================================================== */
+
+/* Admin Toggle Button */
+.admin-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    width: clamp(3rem, 5vw, 4rem);
+    height: clamp(3rem, 5vw, 4rem);
+    background-color: var(--button-bg);
+    border: 2px solid var(--button-border);
+    border-radius: 50%;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    cursor: pointer;
+    z-index: 500;
+    transition: all var(--transition-speed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-toggle:hover,
+.admin-toggle:focus {
+    background-color: var(--button-hover);
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 0 20px rgba(42, 157, 143, 0.6);
+}
+
+.admin-toggle.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Admin Panel Overlay */
+.admin-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    transition: opacity var(--transition-speed);
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.admin-panel.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Admin Panel Content */
+.admin-panel-content {
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+    border: 2px solid var(--button-border);
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+}
+
+/* Admin Header */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+    z-index: 10;
+}
+
+.admin-header h2 {
+    color: var(--text-secondary);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    margin: 0;
+}
+
+.admin-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: all var(--transition-speed);
+}
+
+.admin-close:hover {
+    color: var(--text-primary);
+    transform: scale(1.2);
+}
+
+/* Admin Body */
+.admin-body {
+    padding: 1.5rem 2rem;
+}
+
+/* Admin Sections */
+.admin-section {
+    margin-bottom: 2rem;
+}
+
+.admin-section h3 {
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #333;
+}
+
+/* Admin Fields */
+.admin-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.admin-field label {
+    color: var(--text-primary);
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Admin Inputs */
+.admin-input {
+    background-color: #0d0d0d;
+    border: 1px solid #444;
+    border-radius: 0.5rem;
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    min-width: 150px;
+    flex: 1;
+    max-width: 200px;
+    transition: all var(--transition-speed);
+}
+
+.admin-input:focus {
+    outline: none;
+    border-color: var(--button-border);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.admin-input[type="number"] {
+    max-width: 100px;
+}
+
+.admin-input[type="text"] {
+    max-width: 100%;
+    flex: 2;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+    transition: var(--transition-speed);
+    border-radius: 34px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--text-primary);
+    transition: var(--transition-speed);
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: var(--text-secondary);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+}
+
+/* File Input Wrapper */
+.file-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    max-width: 250px;
+}
+
+.file-input-wrapper input[type="file"] {
+    background-color: #0d0d0d;
+    border: 1px solid #444;
+    border-radius: 0.5rem;
+    color: var(--text-primary);
+    padding: 0.5rem;
+    font-size: clamp(0.75rem, 1.25vw, 0.875rem);
+    cursor: pointer;
+}
+
+.file-input-wrapper input[type="file"]::file-selector-button {
+    background-color: var(--button-bg);
+    border: 1px solid var(--button-border);
+    border-radius: 0.25rem;
+    color: var(--text-primary);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    transition: all var(--transition-speed);
+}
+
+.file-input-wrapper input[type="file"]::file-selector-button:hover {
+    background-color: var(--button-hover);
+}
+
+.admin-video-status {
+    font-size: clamp(0.75rem, 1.25vw, 0.875rem);
+    color: var(--text-muted);
+}
+
+.admin-video-status.loaded {
+    color: #00ff00;
+}
+
+/* Admin Actions */
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #333;
+}
+
+.admin-btn {
+    flex: 1;
+    min-width: 150px;
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.admin-btn-primary {
+    background: linear-gradient(145deg, var(--transformative-teal), var(--teal-dark));
+    color: var(--cloud-dancer);
+}
+
+.admin-btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(42, 157, 143, 0.6);
+}
+
+.admin-btn-secondary {
+    background-color: var(--button-bg);
+    color: var(--text-primary);
+    border: 1px solid #444;
+}
+
+.admin-btn-secondary:hover {
+    background-color: var(--button-hover);
+    border-color: var(--button-border);
+}
+
+/* Admin Status */
+.admin-status {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    text-align: center;
+    transition: all var(--transition-speed);
+}
+
+.admin-status:empty {
+    display: none;
+}
+
+.admin-status.success {
+    background-color: rgba(0, 255, 0, 0.1);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+}
+
+.admin-status.error {
+    background-color: rgba(255, 0, 0, 0.1);
+    color: #ff4444;
+    border: 1px solid #ff4444;
+}
+
+/* Scrollbar styling for admin panel */
+.admin-panel-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.admin-panel-content::-webkit-scrollbar-track {
+    background: #0d0d0d;
+}
+
+.admin-panel-content::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.admin-panel-content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
